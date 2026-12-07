@@ -18,12 +18,15 @@ import cv2
 from ultralytics import YOLO
 
 # --- AYARLAR ---
-MODEL_YOLU = "yolo26n.pt"
-GUVEN_ESIGI = 0.25
+KLASOR = os.path.dirname(os.path.abspath(__file__))
+os.chdir(KLASOR)
+
+MODEL_YOLU = os.path.join(KLASOR, "best.pt")
+GUVEN_ESIGI = 0.60
 KABUL_EDILEN_SINIFLAR = []          # [] = hepsi, ["fire"] = sadece ates
 HOST = "0.0.0.0"                    # tum arayuzlerde dinle
-PORT = 5000                        # firmware'deki PORT ile ayni
-ARSIV_KLASORU = "alarmlar"
+PORT = 5000                         # firmware'deki PORT ile ayni
+ARSIV_KLASORU = os.path.join(KLASOR, "alarmlar")
 
 
 def paketi_oku(conn):
